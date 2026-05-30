@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STELLARS — The Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+.page-header{padding:140px 48px 80px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:var(--bg2);}
+.page-header-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,168,76,0.06) 0%,transparent 70%);}
+.page-header-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+.page-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;}
+.page-title{font-family:var(--font-display);font-size:clamp(56px,10vw,110px);letter-spacing:4px;line-height:0.9;color:var(--text);margin-bottom:20px;}
+.page-title span{color:var(--accent);}
+.page-intro{font-family:var(--font-body);font-size:18px;color:var(--text2);font-style:italic;max-width:600px;line-height:1.8;}
+
+/* CATEGORY TABS */
+.vault-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);position:sticky;top:64px;z-index:50;overflow-x:auto;scrollbar-width:none;}
+.vault-tabs::-webkit-scrollbar{display:none;}
+.vault-tab{background:none;border:none;border-bottom:2px solid transparent;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:18px 22px;cursor:pointer;white-space:nowrap;transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+.vault-tab:hover{color:var(--text2);}
+.vault-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.vault-tab-icon{font-size:14px;}
+
+/* VAULT OUTER */
+.vault-outer{max-width:1200px;margin:0 auto;padding:60px 48px 80px;}
+
+/* CATEGORY SECTION */
+.vault-section{display:none;}
+.vault-section.active{display:block;}
+
+.vault-section-header{margin-bottom:32px;}
+.vault-section-title{font-family:var(--font-display);font-size:56px;letter-spacing:3px;color:var(--text);line-height:1;margin-bottom:6px;}
+.vault-section-title span{color:var(--accent);}
+.vault-section-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+
+/* MEDIA TYPE TOGGLE */
+.media-toggle{display:flex;gap:8px;margin-bottom:32px;}
+.media-btn{background:var(--surface);border:1px solid var(--border);border-radius:999px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:8px 20px;cursor:pointer;transition:all 0.2s;}
+.media-btn:hover{border-color:var(--border2);color:var(--text2);}
+.media-btn.active{background:rgba(201,168,76,0.1);border-color:var(--border2);color:var(--accent);}
+
+/* PHOTO GRID */
+.photo-grid{columns:3;gap:12px;column-gap:12px;}
+.photo-grid-item{break-inside:avoid;margin-bottom:12px;position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);}
+.photo-grid-item img{width:100%;display:block;transition:transform 0.3s,filter 0.3s;}
+.photo-grid-item:hover img{transform:scale(1.03);filter:brightness(0.85);}
+.photo-grid-item .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;background:rgba(0,0,0,0.3);}
+.photo-grid-item:hover .overlay{opacity:1;}
+.overlay-icon{font-size:28px;}
+
+/* VIDEO GRID */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.video-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.2s;}
+.video-item:hover{border-color:var(--border2);transform:translateY(-3px);}
+.video-thumb{aspect-ratio:16/9;background:var(--bg3);position:relative;display:flex;align-items:center;justify-content:center;}
+.video-thumb img{width:100%;height:100%;object-fit:cover;}
+.video-play-btn{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(201,168,76,0.9);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform 0.2s,background 0.2s;}
+.video-item:hover .video-play-btn{transform:scale(1.1);background:var(--gold);}
+.video-info{padding:14px 16px;}
+.video-title{font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.video-date{font-family:var(--font-mono);font-size:10px;letter-spacing:1px;color:var(--text3);}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:80px 24px;border:1px dashed var(--border2);border-radius:16px;}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:0.3;}
+.empty-title{font-family:var(--font-display);font-size:28px;letter-spacing:2px;color:var(--text3);margin-bottom:8px;}
+.empty-sub{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.empty-path{font-family:var(--font-mono);font-size:12px;color:var(--gold-dim);margin-top:16px;background:var(--surface);display:inline-block;padding:8px 18px;border-radius:8px;border:1px solid var(--border);}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;}
+.lightbox.open{display:flex;}
+.lightbox-inner{position:relative;max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;}
+.lightbox-img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:8px;}
+.lightbox-video{max-width:100%;max-height:80vh;border-radius:8px;}
+.lightbox-controls{position:fixed;top:20px;right:24px;display:flex;gap:12px;z-index:1001;}
+.lb-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:999px;color:var(--text);font-family:var(--font-mono);font-size:11px;letter-spacing:1px;padding:8px 18px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+.lb-btn:hover{background:rgba(255,255,255,0.15);}
+.lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text);transition:background 0.2s;}
+.lightbox-nav:hover{background:rgba(255,255,255,0.14);}
+.lightbox-prev{left:16px;}
+.lightbox-next{right:16px;}
+.lightbox-caption{margin-top:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);text-align:center;}
+.lightbox-counter{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--text3);}
+
+@media(max-width:768px){
+  .page-header{padding:120px 24px 60px;}
+  .vault-outer{padding:40px 24px 60px;}
+  .photo-grid{columns:2;}
+  .video-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .photo-grid{columns:1;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo"><span class="nav-logo-sin">罪</span><span class="nav-logo-text">STELLARS</span></a>
+  <div class="nav-links">
+    <a href="crew.html" class="nav-link">The Crew</a>
+    <a href="lore.html" class="nav-link">Lore</a>
+    <a href="timeline.html" class="nav-link">Timeline</a>
+    <a href="vault.html" class="nav-link active">Vault</a>
+    <a href="hof.html" class="nav-link">Hall of Fame</a>
+    <a href="extras.html" class="nav-link">More</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="crew.html">The Crew</a><a href="lore.html">Lore</a><a href="timeline.html">Timeline</a>
+  <a href="vault.html">Vault</a><a href="hof.html">Hall of Fame</a><a href="extras.html">More</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">✦ Stellars — Est. 19.09.2023</div>
+    <h1 class="page-title">THE<br><span>VAULT</span></h1>
+    <p class="page-intro">Every photo. Every video. Every memory locked in. Click anything to open fullscreen — zoom, save, swipe through.</p>
+  </div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="vault-tabs">
+  <button class="vault-tab active" onclick="switchTab('nightouts',this)"><span class="vault-tab-icon">🌙</span>Nightouts</button>
+  <button class="vault-tab" onclick="switchTab('sleepover',this)"><span class="vault-tab-icon">🛏️</span>Sleepover</button>
+  <button class="vault-tab" onclick="switchTab('school-trip',this)"><span class="vault-tab-icon">🎒</span>School Trip</button>
+  <button class="vault-tab" onclick="switchTab('friends-trip',this)"><span class="vault-tab-icon">⛺</span>Friends Trip</button>
+  <button class="vault-tab" onclick="switchTab('birthdays',this)"><span class="vault-tab-icon">🎂</span>Birthdays</button>
+  <button class="vault-tab" onclick="switchTab('general',this)"><span class="vault-tab-icon">📸</span>General</button>
+</div>
+
+<div class="vault-outer">
+
+  <!-- ══ NIGHTOUTS ══ -->
+  <div class="vault-section active" id="tab-nightouts">
+    <div class="vault-section-header">
+      <div class="vault-section-title">🌙 Night<span>outs</span></div>
+      <div class="vault-section-meta">Ishmeet · Harshu · Summy · 1AM onwards · No parents know</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'nightouts','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'nightouts','videos')">🎬 Videos</button>
+    </div>
+    <div id="nightouts-photos">
+      <!-- 
+        ════════════════════════════════════════════
+        VERCEL SETUP — NIGHTOUTS PHOTOS
+        Place photos in: /public/vault/nightouts/photos/
+        Supported formats: .jpg .jpeg .png .webp
+        Files will auto-display in the grid below.
+        Example filenames: chicken-night.jpg, zeher-masala.jpg
+        ════════════════════════════════════════════
+      -->
+      <div class="photo-grid" id="nightouts-photo-grid"></div>
+      <div class="empty-state" id="nightouts-photos-empty">
+        <div class="empty-icon">🌙</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/nightouts/photos/</div>
+      </div>
+    </div>
+    <div id="nightouts-videos" style="display:none;">
+      <!-- 
+        ════════════════════════════════════════════
+        VERCEL SETUP — NIGHTOUTS VIDEOS
+        Place videos in: /public/vault/nightouts/videos/
+        Supported formats: .mp4 .mov .webm
+        ════════════════════════════════════════════
+      -->
+      <div class="video-grid" id="nightouts-video-grid"></div>
+      <div class="empty-state" id="nightouts-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/nightouts/videos/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLEEPOVER ══ -->
+  <div class="vault-section" id="tab-sleepover">
+    <div class="vault-section-header">
+      <div class="vault-section-title">🛏️ Sleep<span>over</span></div>
+      <div class="vault-section-meta">The one and only · Summy's house · Summy's floor · 12th Boards era</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'sleepover','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'sleepover','videos')">🎬 Videos</button>
+    </div>
+    <div id="sleepover-photos">
+      <!-- /public/vault/sleepover/photos/ -->
+      <div class="photo-grid" id="sleepover-photo-grid"></div>
+      <div class="empty-state" id="sleepover-photos-empty">
+        <div class="empty-icon">🛏️</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/sleepover/photos/</div>
+      </div>
+    </div>
+    <div id="sleepover-videos" style="display:none;">
+      <!-- /public/vault/sleepover/videos/ -->
+      <div class="video-grid" id="sleepover-video-grid"></div>
+      <div class="empty-state" id="sleepover-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/sleepover/videos/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCHOOL TRIP ══ -->
+  <div class="vault-section" id="tab-school-trip">
+    <div class="vault-section-header">
+      <div class="vault-section-title">🎒 School<span> Trip</span></div>
+      <div class="vault-section-meta">The official ones · School sanctioned · Mostly unsanctioned behaviour</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'school-trip','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'school-trip','videos')">🎬 Videos</button>
+    </div>
+    <div id="school-trip-photos">
+      <!-- /public/vault/school-trip/photos/ -->
+      <div class="photo-grid" id="school-trip-photo-grid"></div>
+      <div class="empty-state" id="school-trip-photos-empty">
+        <div class="empty-icon">🎒</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/school-trip/photos/</div>
+      </div>
+    </div>
+    <div id="school-trip-videos" style="display:none;">
+      <!-- /public/vault/school-trip/videos/ -->
+      <div class="video-grid" id="school-trip-video-grid"></div>
+      <div class="empty-state" id="school-trip-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/school-trip/videos/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FRIENDS TRIP ══ -->
+  <div class="vault-section" id="tab-friends-trip">
+    <div class="vault-section-header">
+      <div class="vault-section-title">⛺ Friends<span> Trip</span></div>
+      <div class="vault-section-meta">Triund Trek · March 2026 · Without Paaji 😔</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'friends-trip','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'friends-trip','videos')">🎬 Videos</button>
+    </div>
+    <div id="friends-trip-photos">
+      <!-- /public/vault/friends-trip/photos/ -->
+      <div class="photo-grid" id="friends-trip-photo-grid"></div>
+      <div class="empty-state" id="friends-trip-photos-empty">
+        <div class="empty-icon">⛺</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/friends-trip/photos/</div>
+      </div>
+    </div>
+    <div id="friends-trip-videos" style="display:none;">
+      <!-- /public/vault/friends-trip/videos/ -->
+      <div class="video-grid" id="friends-trip-video-grid"></div>
+      <div class="empty-state" id="friends-trip-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/friends-trip/videos/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BIRTHDAYS ══ -->
+  <div class="vault-section" id="tab-birthdays">
+    <div class="vault-section-header">
+      <div class="vault-section-title">🎂 Birth<span>days</span></div>
+      <div class="vault-section-meta">Every celebration · Every year · The ones that actually happened</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'birthdays','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'birthdays','videos')">🎬 Videos</button>
+    </div>
+    <div id="birthdays-photos">
+      <!-- /public/vault/birthdays/photos/ -->
+      <div class="photo-grid" id="birthdays-photo-grid"></div>
+      <div class="empty-state" id="birthdays-photos-empty">
+        <div class="empty-icon">🎂</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/birthdays/photos/</div>
+      </div>
+    </div>
+    <div id="birthdays-videos" style="display:none;">
+      <!-- /public/vault/birthdays/videos/ -->
+      <div class="video-grid" id="birthdays-video-grid"></div>
+      <div class="empty-state" id="birthdays-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/birthdays/videos/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GENERAL ══ -->
+  <div class="vault-section" id="tab-general">
+    <div class="vault-section-header">
+      <div class="vault-section-title">📸 Gene<span>ral</span></div>
+      <div class="vault-section-meta">Everything else · Random moments · The unclassified archive</div>
+    </div>
+    <div class="media-toggle">
+      <button class="media-btn active" onclick="switchMedia(this,'general','photos')">📸 Photos</button>
+      <button class="media-btn" onclick="switchMedia(this,'general','videos')">🎬 Videos</button>
+    </div>
+    <div id="general-photos">
+      <!-- /public/vault/general/photos/ -->
+      <div class="photo-grid" id="general-photo-grid"></div>
+      <div class="empty-state" id="general-photos-empty">
+        <div class="empty-icon">📸</div>
+        <div class="empty-title">NO PHOTOS YET</div>
+        <div class="empty-sub">Upload photos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/general/photos/</div>
+      </div>
+    </div>
+    <div id="general-videos" style="display:none;">
+      <!-- /public/vault/general/videos/ -->
+      <div class="video-grid" id="general-video-grid"></div>
+      <div class="empty-state" id="general-videos-empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">NO VIDEOS YET</div>
+        <div class="empty-sub">Upload videos to make them appear here</div>
+        <div class="empty-path">📁 /public/vault/general/videos/</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-controls">
+    <a id="lbDownload" class="lb-btn" download>⬇ Save</a>
+    <button class="lb-btn" onclick="closeLightbox()">✕ Close</button>
+  </div>
+  <button class="lightbox-nav lightbox-prev" onclick="lbNav(-1)">‹</button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lbImg" src="" alt="" style="display:none;">
+    <video class="lightbox-video" id="lbVideo" controls style="display:none;"></video>
+    <div class="lightbox-caption" id="lbCaption"></div>
+  </div>
+  <button class="lightbox-nav lightbox-next" onclick="lbNav(1)">›</button>
+  <div class="lightbox-counter" id="lbCounter"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="footer-sin">罪</span><span class="footer-arrow">→</span><span class="footer-star">✦</span><span class="footer-name">STELLARS</span></div>
+    <div class="footer-tagline">Founded on a school ground. Built on chaos. Forever.</div>
+    <div class="footer-date">19 · 09 · 2023</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="crew.html">Crew</a><a href="lore.html">Lore</a>
+      <a href="timeline.html">Timeline</a><a href="vault.html">Vault</a>
+      <a href="hof.html">Hall of Fame</a><a href="extras.html">More</a>
+    </div>
+    <div class="footer-bottom">For future kids, spouses, and anyone who needs proof we were young and unhinged.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// ════════════════════════════════════════════════════════
+// VAULT MEDIA CONFIG
+// When you add files to Vercel, list them here.
+// Format: { src: '/vault/CATEGORY/photos/FILENAME.jpg', caption: 'optional caption' }
+//
+// FOLDER STRUCTURE ON VERCEL (inside /public/):
+//   /public/vault/nightouts/photos/
+//   /public/vault/nightouts/videos/
+//   /public/vault/sleepover/photos/
+//   /public/vault/sleepover/videos/
+//   /public/vault/school-trip/photos/
+//   /public/vault/school-trip/videos/
+//   /public/vault/friends-trip/photos/
+//   /public/vault/friends-trip/videos/
+//   /public/vault/birthdays/photos/
+//   /public/vault/birthdays/videos/
+//   /public/vault/general/photos/
+//   /public/vault/general/videos/
+// ════════════════════════════════════════════════════════
+
+const VAULT = {
+  nightouts: {
+    photos: [
+      // ADD YOUR NIGHTOUT PHOTOS HERE — example:
+      // { src: '/vault/nightouts/photos/chicken-night.jpg', caption: 'The Chicken Night' },
+      // { src: '/vault/nightouts/photos/zeher-masala.jpg', caption: 'Zeher Masala — creation moment' },
+    ],
+    videos: [
+      // ADD YOUR NIGHTOUT VIDEOS HERE — example:
+      // { src: '/vault/nightouts/videos/nightout-1.mp4', caption: 'First Nightout', thumb: '/vault/nightouts/videos/thumbs/nightout-1.jpg' },
+    ]
+  },
+  sleepover: {
+    photos: [
+      // { src: '/vault/sleepover/photos/bhel.jpg', caption: 'The legendary bhel' },
+      // { src: '/vault/sleepover/photos/chullah.jpg', caption: 'Crime scene — the chullah' },
+    ],
+    videos: []
+  },
+  'school-trip': {
+    photos: [],
+    videos: []
+  },
+  'friends-trip': {
+    photos: [
+      // { src: '/vault/friends-trip/photos/triund-1.jpg', caption: 'Triund Trek 2026' },
+      // { src: '/vault/friends-trip/photos/tent.jpg', caption: 'The tent. We don\'t elaborate.' },
+    ],
+    videos: []
+  },
+  birthdays: {
+    photos: [],
+    videos: []
+  },
+  general: {
+    photos: [],
+    videos: []
+  }
+};
+
+// ── TAB SWITCHING ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.vault-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.vault-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── MEDIA TYPE SWITCHING ──
+function switchMedia(btn, category, type) {
+  const photosDiv = document.getElementById(category + '-photos');
+  const videosDiv = document.getElementById(category + '-videos');
+  btn.closest('.media-toggle').querySelectorAll('.media-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (type === 'photos') {
+    photosDiv.style.display = 'block';
+    videosDiv.style.display = 'none';
+  } else {
+    photosDiv.style.display = 'none';
+    videosDiv.style.display = 'block';
+  }
+}
+
+// ── RENDER GRIDS ──
+let currentGallery = [];
+let currentIndex = 0;
+
+function renderAll() {
+  Object.keys(VAULT).forEach(cat => {
+    renderPhotos(cat);
+    renderVideos(cat);
+  });
+}
+
+function renderPhotos(cat) {
+  const photos = VAULT[cat].photos;
+  const grid = document.getElementById(cat + '-photo-grid');
+  const empty = document.getElementById(cat + '-photos-empty');
+  if (!grid) return;
+
+  if (photos.length === 0) {
+    grid.style.display = 'none';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+
+  if (empty) empty.style.display = 'none';
+  grid.style.display = '';
+  grid.innerHTML = '';
+
+  photos.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'photo-grid-item';
+    item.innerHTML = `
+      <img src="${p.src}" alt="${p.caption || ''}" loading="lazy">
+      <div class="overlay"><div class="overlay-icon">🔍</div></div>
+    `;
+    item.addEventListener('click', () => openLightbox(cat, 'photos', i));
+    grid.appendChild(item);
+  });
+}
+
+function renderVideos(cat) {
+  const videos = VAULT[cat].videos;
+  const grid = document.getElementById(cat + '-video-grid');
+  const empty = document.getElementById(cat + '-videos-empty');
+  if (!grid) return;
+
+  if (videos.length === 0) {
+    grid.style.display = 'none';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+
+  if (empty) empty.style.display = 'none';
+  grid.style.display = '';
+  grid.innerHTML = '';
+
+  videos.forEach((v, i) => {
+    const item = document.createElement('div');
+    item.className = 'video-item';
+    item.innerHTML = `
+      <div class="video-thumb">
+        ${v.thumb ? `<img src="${v.thumb}" alt="">` : '<div style="width:100%;height:100%;background:var(--bg3);"></div>'}
+        <div class="video-play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">${v.caption || 'Video'}</div>
+        <div class="video-date">${v.date || ''}</div>
+      </div>
+    `;
+    item.addEventListener('click', () => openLightboxVideo(v.src, v.caption));
+    grid.appendChild(item);
+  });
+}
+
+// ── LIGHTBOX ──
+function openLightbox(cat, type, index) {
+  currentGallery = VAULT[cat][type];
+  currentIndex = index;
+  showLightboxItem();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openLightboxVideo(src, caption) {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbVideo = document.getElementById('lbVideo');
+  lbImg.style.display = 'none';
+  lbVideo.style.display = 'block';
+  lbVideo.src = src;
+  document.getElementById('lbCaption').textContent = caption || '';
+  document.getElementById('lbCounter').textContent = '';
+  document.getElementById('lbDownload').href = src;
+  currentGallery = [];
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLightboxItem() {
+  if (currentGallery.length === 0) return;
+  const item = currentGallery[currentIndex];
+  const lbImg = document.getElementById('lbImg');
+  const lbVideo = document.getElementById('lbVideo');
+  lbVideo.style.display = 'none';
+  lbVideo.src = '';
+  lbImg.style.display = 'block';
+  lbImg.src = item.src;
+  document.getElementById('lbCaption').textContent = item.caption || '';
+  document.getElementById('lbCounter').textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+  document.getElementById('lbDownload').href = item.src;
+}
+
+function lbNav(dir) {
+  if (currentGallery.length === 0) return;
+  currentIndex = (currentIndex + dir + currentGallery.length) % currentGallery.length;
+  showLightboxItem();
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lbVideo').pause();
+  document.getElementById('lbVideo').src = '';
+  document.body.style.overflow = '';
+}
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// click outside to close
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+// init
+renderAll();
+</script>
+</body>
+</html>
