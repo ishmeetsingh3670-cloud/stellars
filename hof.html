@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STELLARS — Hall of Fame</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+.page-header{padding:140px 48px 80px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:var(--bg2);}
+.page-header-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,168,76,0.08) 0%,transparent 70%);}
+.page-header-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+.page-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;}
+.page-title{font-family:var(--font-display);font-size:clamp(56px,10vw,110px);letter-spacing:4px;line-height:0.9;color:var(--text);margin-bottom:20px;}
+.page-title span{color:var(--accent);}
+.page-intro{font-family:var(--font-body);font-size:18px;color:var(--text2);font-style:italic;max-width:600px;line-height:1.8;}
+
+/* SECTION NAV */
+.hof-nav{display:flex;gap:0;border-bottom:1px solid var(--border);background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);position:sticky;top:64px;z-index:50;overflow-x:auto;scrollbar-width:none;}
+.hof-nav::-webkit-scrollbar{display:none;}
+.hof-nav-btn{background:none;border:none;border-bottom:2px solid transparent;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:18px 24px;cursor:pointer;white-space:nowrap;transition:all 0.2s;}
+.hof-nav-btn:hover{color:var(--text2);}
+.hof-nav-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* OUTER */
+.hof-outer{max-width:1100px;margin:0 auto;padding:80px 48px;}
+
+/* SECTION HEADER */
+.hof-section{margin-bottom:100px;}
+.hof-section-header{display:flex;align-items:center;gap:20px;margin-bottom:48px;}
+.hof-section-line{flex:1;height:1px;background:var(--border);}
+.hof-section-title{font-family:var(--font-display);font-size:40px;letter-spacing:3px;color:var(--accent);white-space:nowrap;}
+.hof-section-icon{font-size:28px;}
+
+/* ── QUOTES ── */
+.quotes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.quote-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 26px;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;display:flex;flex-direction:column;gap:14px;}
+.quote-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.quote-card.featured{border-color:var(--border2);grid-column:span 2;}
+.quote-card::before{content:'"';position:absolute;top:-10px;right:16px;font-family:var(--font-body);font-size:120px;color:rgba(201,168,76,0.06);line-height:1;pointer-events:none;}
+.quote-rank{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);}
+.quote-text{font-family:var(--font-body);font-size:22px;font-style:italic;color:var(--text);line-height:1.5;}
+.quote-card.featured .quote-text{font-size:28px;}
+.quote-attr{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.quote-context{font-family:var(--font-body);font-size:13px;color:var(--text3);font-style:italic;border-top:1px solid var(--border);padding-top:12px;line-height:1.6;}
+
+/* ── MOMENTS ── */
+.moments-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.moment-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color 0.2s,transform 0.2s;}
+.moment-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.moment-card.gold-card{border-color:var(--border2);background:linear-gradient(135deg,var(--surface),rgba(201,168,76,0.04));}
+.moment-trophy{font-size:32px;}
+.moment-rank{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);}
+.moment-title{font-family:var(--font-display);font-size:22px;letter-spacing:1px;color:var(--text);line-height:1.1;}
+.moment-desc{font-family:var(--font-body);font-size:14px;color:var(--text2);line-height:1.7;flex:1;}
+.moment-victim{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);border-top:1px solid var(--border);padding-top:10px;}
+
+/* ── INSIDE JOKES ── */
+.jokes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.joke-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 24px;transition:border-color 0.2s,transform 0.2s;}
+.joke-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.joke-card.wide{grid-column:span 2;}
+.joke-label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:10px;}
+.joke-title{font-family:var(--font-display);font-size:28px;letter-spacing:2px;color:var(--accent);margin-bottom:10px;line-height:1;}
+.joke-body{font-family:var(--font-body);font-size:15px;color:var(--text2);line-height:1.8;}
+.joke-body strong{color:var(--text);}
+.joke-body em{color:var(--accent);font-style:italic;}
+.joke-example{background:var(--bg3);border-radius:8px;padding:12px 16px;margin-top:14px;font-family:var(--font-body);font-size:14px;color:var(--text2);font-style:italic;line-height:1.6;border-left:2px solid var(--gold);}
+
+/* ── AWARDS ── */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.award-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 18px;text-align:center;transition:border-color 0.2s,transform 0.2s;}
+.award-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.award-emoji{font-size:36px;margin-bottom:12px;display:block;}
+.award-title{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px;}
+.award-winner{font-family:var(--font-display);font-size:22px;letter-spacing:1px;color:var(--accent);margin-bottom:8px;}
+.award-reason{font-family:var(--font-body);font-size:13px;color:var(--text2);line-height:1.6;font-style:italic;}
+
+/* ── BEEF RECORDS ── */
+.beef-list{display:flex;flex-direction:column;gap:16px;}
+.beef-card{background:var(--surface);border:1px solid rgba(201,76,76,0.2);border-radius:16px;padding:24px 26px;transition:border-color 0.2s;}
+.beef-card:hover{border-color:rgba(201,76,76,0.4);}
+.beef-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.beef-vs{font-family:var(--font-display);font-size:24px;letter-spacing:2px;color:#c94c4c;}
+.beef-date{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.beef-status{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid;margin-left:auto;}
+.beef-status.resolved{color:#4cc97a;border-color:rgba(76,201,122,0.3);}
+.beef-status.ongoing{color:#c9a84c;border-color:rgba(201,168,76,0.3);}
+.beef-title{font-family:var(--font-display);font-size:22px;letter-spacing:1px;color:var(--text);margin-bottom:8px;}
+.beef-desc{font-family:var(--font-body);font-size:15px;color:var(--text2);line-height:1.7;}
+.beef-desc strong{color:var(--text);}
+.beef-verdict{font-family:var(--font-mono);font-size:10px;letter-spacing:1px;color:var(--text3);border-top:1px solid var(--border);padding-top:12px;margin-top:12px;}
+
+@media(max-width:900px){
+  .quotes-grid{grid-template-columns:1fr;}
+  .quote-card.featured{grid-column:span 1;}
+  .moments-grid{grid-template-columns:1fr 1fr;}
+  .jokes-grid{grid-template-columns:1fr;}
+  .joke-card.wide{grid-column:span 1;}
+}
+@media(max-width:768px){
+  .page-header{padding:120px 24px 60px;}
+  .hof-outer{padding:60px 24px;}
+  .moments-grid{grid-template-columns:1fr;}
+  .hof-nav-btn{padding:16px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo"><span class="nav-logo-sin">罪</span><span class="nav-logo-text">STELLARS</span></a>
+  <div class="nav-links">
+    <a href="crew.html" class="nav-link">The Crew</a>
+    <a href="lore.html" class="nav-link">Lore</a>
+    <a href="timeline.html" class="nav-link">Timeline</a>
+    <a href="vault.html" class="nav-link">Vault</a>
+    <a href="hof.html" class="nav-link active">Hall of Fame</a>
+    <a href="extras.html" class="nav-link">More</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="crew.html">The Crew</a><a href="lore.html">Lore</a><a href="timeline.html">Timeline</a>
+  <a href="vault.html">Vault</a><a href="hof.html">Hall of Fame</a><a href="extras.html">More</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">✦ Stellars — Est. 19.09.2023</div>
+    <h1 class="page-title">HALL OF<br><span>FAME</span></h1>
+    <p class="page-intro">The quotes. The moments. The inside jokes only five people understand. The beef that got heated. All of it — immortalised.</p>
+  </div>
+</div>
+
+<div class="hof-nav">
+  <button class="hof-nav-btn active" onclick="scrollToSec('quotes',this)">🗣 Quotes</button>
+  <button class="hof-nav-btn" onclick="scrollToSec('moments',this)">🏆 Moments</button>
+  <button class="hof-nav-btn" onclick="scrollToSec('jokes',this)">😭 Inside Jokes</button>
+  <button class="hof-nav-btn" onclick="scrollToSec('awards',this)">🥇 Awards</button>
+  <button class="hof-nav-btn" onclick="scrollToSec('beef',this)">🔥 Beef Records</button>
+</div>
+
+<div class="hof-outer">
+
+  <!-- ══ LEGENDARY QUOTES ══ -->
+  <div class="hof-section" id="quotes">
+    <div class="hof-section-header">
+      <div class="hof-section-line"></div>
+      <div class="hof-section-icon">🗣</div>
+      <div class="hof-section-title">LEGENDARY QUOTES</div>
+      <div class="hof-section-icon">🗣</div>
+      <div class="hof-section-line"></div>
+    </div>
+
+    <div class="quotes-grid">
+
+      <div class="quote-card featured">
+        <div class="quote-rank">🥇 All Time #1</div>
+        <div class="quote-text">"Vo bhi dabana hota hai?"</div>
+        <div class="quote-attr">— Summy Don · First Nightout · On The Bike</div>
+        <div class="quote-context">He had been driving Ishmeet's bike for several minutes. Changing gears. Moving through the city. Ishmeet noticed the ride was rougher than it should be and asked — "bhai clutch daba raha hai na?" Summy's response has since entered Stellar canon. He was not pressing the clutch. He did not know you had to press the clutch. The bike survived. Barely.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-rank">🥈 All Time #2</div>
+        <div class="quote-text">"Bro I forgot. I had garlic and coriander growing at home."</div>
+        <div class="quote-attr">— Summy Don · The Chicken Night · Post Curry</div>
+        <div class="quote-context">Said after the curry was already eaten. After it was already legendary. After it was too late to add anything. He had fresh garlic growing in his own house the entire time they were cooking without garlic.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-rank">🥉 All Time #3</div>
+        <div class="quote-text">"This diesel is approx 10-20 years old. I thought it might just work."</div>
+        <div class="quote-attr">— Harshdeep Dhadli · Nightout I · Fire Situation</div>
+        <div class="quote-context">Said after pouring vintage diesel onto a struggling flame and watching it die immediately. Harshu's optimism regarding aged fossil fuels remains unmatched to this day.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-rank">Hall of Fame</div>
+        <div class="quote-text">"Jao yaar ghar jao apne. Harsh aur ko bhi keh diyo ki naa aaye idhar."</div>
+        <div class="quote-attr">— Summy Don · The Sleepover · Chullah Incident · Phase 1</div>
+        <div class="quote-context">Phase 1 of Summy's anger after Ishmeet destroyed his chullah. Still composed. Still polite. The calm before the storm that was Phase 2.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-rank">Hall of Fame</div>
+        <div class="quote-text">"Tushar keh de isko chla jayega yha se aur tu bhi nikal BC."</div>
+        <div class="quote-attr">— Summy Don · The Sleepover · Chullah Incident · Phase 2</div>
+        <div class="quote-context">Phase 2. The gloves came off. He addressed Ishmeet through Tushar because direct communication was no longer an option. A masterclass in escalation.</div>
+      </div>
+
+      <div class="quote-card featured">
+        <div class="quote-rank">✦ Group Anthem</div>
+        <div class="quote-text">"Rajje fir yu hi hai."</div>
+        <div class="quote-attr">— The Stellars · Used when someone does something great</div>
+        <div class="quote-context">The official Stellar celebration line. When someone pulls off something impressive, comes through in a clutch moment, or does anything worthy of acknowledgment — this is what gets said. No translation fully captures it. You either feel it or you don't.</div>
+      </div>
+
+      <div class="quote-card featured">
+        <div class="quote-rank">✦ Iconic Exchange</div>
+        <div class="quote-text">"Tota bole te te te..."<br><br>"...Satru bole AHHHHN."</div>
+        <div class="quote-attr">— Stellars · Satru = Satish = Summy's father · No further context provided</div>
+        <div class="quote-context">A call and response that has taken on a life of its own within the group. Satru — derived from Satish, Summy's father's name — has become a character in Stellar lore without ever being present. The "AHHHHN" delivery is apparently crucial and cannot be understated.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ GREATEST MOMENTS ══ -->
+  <div class="hof-section" id="moments">
+    <div class="hof-section-header">
+      <div class="hof-section-line"></div>
+      <div class="hof-section-icon">🏆</div>
+      <div class="hof-section-title">GREATEST MOMENTS</div>
+      <div class="hof-section-icon">🏆</div>
+      <div class="hof-section-line"></div>
+    </div>
+
+    <div class="moments-grid">
+
+      <div class="moment-card gold-card">
+        <div class="moment-trophy">🥇</div>
+        <div class="moment-rank">Greatest Moment of All Time</div>
+        <div class="moment-title">THE CLUTCH CONFESSION</div>
+        <div class="moment-desc">Summy driving a bike through the city at night without pressing the clutch a single time and only revealing this when directly asked. The bike survived. The Stellars did not recover from laughing.</div>
+        <div class="moment-victim">Perpetrator — Summy Don · Victim — Ishmeet's Bike</div>
+      </div>
+
+      <div class="moment-card">
+        <div class="moment-trophy">🥈</div>
+        <div class="moment-rank">Greatest Culinary Moment</div>
+        <div class="moment-title">THE CHICKEN NIGHT</div>
+        <div class="moment-desc">No garlic. Broken dough. Harshu cooking with everything missing. The result being genuinely the best meal any of them ever made. Then Summy revealing the garlic situation after it was already eaten.</div>
+        <div class="moment-victim">Chef — Harshu Ji · Kitchen — Summy's House</div>
+      </div>
+
+      <div class="moment-card">
+        <div class="moment-trophy">🥉</div>
+        <div class="moment-rank">Greatest Destruction</div>
+        <div class="moment-title">THE CHULLAH INCIDENT</div>
+        <div class="moment-desc">Ishmeet picks up Summy's mud chullah from the sides instead of supporting it from beneath while sneaking it to another room. Both sides stay in his hands. Everything else hits the floor. Crime scene documented.</div>
+        <div class="moment-victim">Perpetrator — Paaji · Victim — Summy's Chullah (RIP)</div>
+      </div>
+
+      <div class="moment-card">
+        <div class="moment-trophy">🏅</div>
+        <div class="moment-rank">Greatest Parenting Moment</div>
+        <div class="moment-title">THE 11PM ARRIVAL</div>
+        <div class="moment-desc">Ishmeet's parents pull up at Summy's house at 11PM during the sleepover. Inside — everyone suddenly studying. Dantt mid-theorem explanation. Perfect intellectual atmosphere. His parents left. The chaos resumed immediately.</div>
+        <div class="moment-victim">Survivors — All Five · Victim — Ishmeet's heart rate</div>
+      </div>
+
+      <div class="moment-card">
+        <div class="moment-trophy">🏅</div>
+        <div class="moment-rank">Greatest Kamehameha</div>
+        <div class="moment-title">SUMMY'S LEGENDARY PUNCH</div>
+        <div class="moment-desc">The stool lands on Summy's legs. He builds up the punch like Goku — kaa... mee... haa... mee — full preparation, maximum energy. Attack: 100,000%. Damage delivered: 0%. All impact absorbed by Summy himself. He returned to PUBG.</div>
+        <div class="moment-victim">Puncher — Summy · Receiver — Ishmeet · Damage — None</div>
+      </div>
+
+      <div class="moment-card">
+        <div class="moment-trophy">🏅</div>
+        <div class="moment-rank">Greatest Founding Moment</div>
+        <div class="moment-title">"KAREGA TU BHI?"</div>
+        <div class="moment-desc">The school ground. The dropshipping discussion. Summy sitting slightly outside the circle. Six words looked his way. He said sure. The company never launched. The Stellars did. 19 September 2023.</div>
+        <div class="moment-victim">Location — School Ground · Date — 19.09.2023</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ INSIDE JOKES ══ -->
+  <div class="hof-section" id="jokes">
+    <div class="hof-section-header">
+      <div class="hof-section-line"></div>
+      <div class="hof-section-icon">😭</div>
+      <div class="hof-section-title">INSIDE JOKES</div>
+      <div class="hof-section-icon">😭</div>
+      <div class="hof-section-line"></div>
+    </div>
+
+    <div class="jokes-grid">
+
+      <div class="joke-card wide">
+        <div class="joke-label">Inside Joke #1 · Origin: The Stellars</div>
+        <div class="joke-title">THE 3Ds</div>
+        <div class="joke-body">Summy has two brothers and a father. All three have been collectively designated as his <strong>Daddies</strong> — in a master-servant dynamic that is entirely fictional, entirely consistent, and taken extremely seriously within the group. The 3Ds are referenced regularly. Their alleged authority over Summy is a cornerstone of Stellar humour.<br><br>
+        The lore deepens: the 3Ds are also held partially responsible for the death of Tipsy. They allegedly <em>graaped</em> Tipsy — the exact nature of this interaction is not fully documented but the 3Ds' involvement is canon and accepted by all Stellars as historical fact.<br><br>
+        Satru — Summy's father Satish — is the most prominent of the 3Ds and has become a standalone character in Stellar mythology. See also: the Tota-Satru exchange.</div>
+        <div class="joke-example">"Bhai 3Ds ne kuch kiya hoga." — Standard response when anything goes wrong in Summy's life.</div>
+      </div>
+
+      <div class="joke-card wide">
+        <div class="joke-label">Inside Joke #2 · Target: Vaidant Sharma's Father</div>
+        <div class="joke-title">THE PARMOD VARIATIONS</div>
+        <div class="joke-body">Vaidant's father's name is <strong>Parmod</strong>. The Stellars identified early that removing <em>Par</em> from the front and replacing it with other syllables produced results of exceptional comedic value. This became a permanent fixture of group humour.<br><br>
+        The most legendary variations, canonised by usage frequency:</div>
+        <div class="joke-example">
+          <strong>Gand-mod</strong> — the classic. The one that started it all.<br>
+          <strong>Thuk-mod</strong> — equally iconic. High deployment rate.<br>
+          <strong>Baj-mod</strong> — a personal favourite. The third pillar.<br>
+          <em>+ infinite variations. The formula is open source. Any Stellar may create new ones at any time.</em>
+        </div>
+      </div>
+
+      <div class="joke-card">
+        <div class="joke-label">Group Anthem · Universal Usage</div>
+        <div class="joke-title">RAJJE FIR YU HI HAI</div>
+        <div class="joke-body">The official Stellar celebration phrase. Deployed when a member does something great, clutch, impressive, or simply worthy of acknowledgment. No direct translation captures it. It's a feeling.<br><br>
+        <strong>When to use it:</strong> Someone makes a perfect roast. Someone pulls off something nobody expected. Someone shows up when it matters. A legendary meal is produced. The clutch moment lands.</div>
+        <div class="joke-example">"Rajje fir yu hi hai." — The highest compliment in the Stellar vocabulary.</div>
+      </div>
+
+      <div class="joke-card">
+        <div class="joke-label">Call & Response · Satru Lore</div>
+        <div class="joke-title">TOTA — SATRU EXCHANGE</div>
+        <div class="joke-body">A sacred Stellar call-and-response. One member initiates, the group responds. The delivery of <strong>AHHHHN</strong> is apparently non-negotiable and must be done correctly or the whole thing falls apart.<br><br>
+        <strong>Satru</strong> = derived from Satish = Summy's father = one of the 3Ds = a standalone character in Stellar mythology at this point.</div>
+        <div class="joke-example">"Tota bole te te te..."<br>"...Satru bole — <strong>AHHHHN.</strong>"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ AWARDS ══ -->
+  <div class="hof-section" id="awards">
+    <div class="hof-section-header">
+      <div class="hof-section-line"></div>
+      <div class="hof-section-icon">🥇</div>
+      <div class="hof-section-title">STELLAR AWARDS</div>
+      <div class="hof-section-icon">🥇</div>
+      <div class="hof-section-line"></div>
+    </div>
+
+    <div class="awards-grid">
+      <div class="award-card">
+        <span class="award-emoji">💻</span>
+        <div class="award-title">Most Likely To Hack The Government</div>
+        <div class="award-winner">TUSU BHAI</div>
+        <div class="award-reason">Technical skills that none of us fully understand. The Lester. If something goes wrong digitally, Tusu either caused it or can fix it.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">📉</span>
+        <div class="award-title">Best HR Violation of The Year</div>
+        <div class="award-winner">SUMMY & DANTT</div>
+        <div class="award-reason">Assigned to run the Stellars' business social media. Found messaging girls from the official account. Unmatched commitment to the wrong priorities.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🥛</span>
+        <div class="award-title">Most Successful Businessman</div>
+        <div class="award-winner">HARSHU JI</div>
+        <div class="award-reason">Kissan Dairy. USD 4 billion market cap. Shows up to nightouts anyway to make chicken curry with no garlic. The humility of a true mogul.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🏀</span>
+        <div class="award-title">Most Dangerous On Court, Least Dangerous Off It</div>
+        <div class="award-winner">SUMMY DON</div>
+        <div class="award-reason">Basketball IQ through the roof. Kamehameha punch damage output: zero. A single wheat straw outweighs him. The contrast is remarkable.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🚗</span>
+        <div class="award-title">Most Likely To Drive Through The Night For No Reason</div>
+        <div class="award-winner">PAAJI</div>
+        <div class="award-reason">Ujjain to Guwahati. Ambala to Shimla. Panchkula to Gurgaon. All overnight. Fuelled by Monster and Red Bull for the aesthetic. No further justification provided or required.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">⛰️</span>
+        <div class="award-title">Most Academically Untouchable</div>
+        <div class="award-winner">DANTT</div>
+        <div class="award-reason">A+ certified by Sanjeev Sir. Pahadi blood. Explaining theorems to Summy during the sleepover at 11PM when parents showed up. The benchmark.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🐱</span>
+        <div class="award-title">Cold Blooded</div>
+        <div class="award-winner">SUMMY DON</div>
+        <div class="award-reason">Tipsy. Our cat. His house. His alleged involvement. The 3Ds are co-conspirators. Summy has never fully addressed this. We have not forgotten.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🫙</span>
+        <div class="award-title">Best Use of Vintage Resources</div>
+        <div class="award-winner">HARSHU JI</div>
+        <div class="award-reason">20-year-old diesel on a fire. Zeher Masala made from every spice combined. The man improvises with what's available and believes in it completely.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">🛏️</span>
+        <div class="award-title">Best Host (Worst Treated)</div>
+        <div class="award-winner">SUMMY DON</div>
+        <div class="award-reason">It was his house. He slept on the floor. His chullah was destroyed. A stool landed on his legs. His Instagram was attacked while he slept. He took it all.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-emoji">❤️</span>
+        <div class="award-title">Certified Loverboy</div>
+        <div class="award-winner">PAAJI</div>
+        <div class="award-reason">Only dates to marry. The policy is firm, the conviction is real. 6'4 showroom height helps the cause. Monster and Red Bull seal it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BEEF RECORDS ══ -->
+  <div class="hof-section" id="beef">
+    <div class="hof-section-header">
+      <div class="hof-section-line"></div>
+      <div class="hof-section-icon">🔥</div>
+      <div class="hof-section-title">BEEF RECORDS</div>
+      <div class="hof-section-icon">🔥</div>
+      <div class="hof-section-line"></div>
+    </div>
+
+    <div class="beef-list">
+
+      <div class="beef-card">
+        <div class="beef-header">
+          <div class="beef-vs">THE ROAST SESSIONS</div>
+          <div class="beef-date">2023 · GNKK Era</div>
+          <div class="beef-status resolved">Historic</div>
+        </div>
+        <div class="beef-title">The Evening Roast Sessions of GNKK</div>
+        <div class="beef-desc">In the original Gaddi Neevi Ji Kra Ke, the Stellars held regular evening roast sessions. Two members would go at each other — <strong>bajate bilkul</strong>, no mercy, no filter. The others did not mediate. They added fuel. Gaslit both sides. Cheered escalation. The sessions were legendary for their intensity and the complete absence of anyone trying to calm things down. The opposite, in fact. The GC that hosted these sessions no longer exists. The roast sessions live on in spirit.</div>
+        <div class="beef-verdict">Verdict — Both sides lost. Everyone watching won. The GC did not survive the era.</div>
+      </div>
+
+      <div class="beef-card">
+        <div class="beef-header">
+          <div class="beef-vs">VAIDANT + SUMMY vs HARSHU + TUSHAR</div>
+          <div class="beef-date">March 2026 · Triund Trek</div>
+          <div class="beef-status resolved">Resolved (allegedly)</div>
+        </div>
+        <div class="beef-title">The Song Fight — Triund Tent Incident</div>
+        <div class="beef-desc">They wanted to put a story on Instagram from the Triund trek. A song needed to be selected. What followed was described as a <strong>very intense fight</strong> — Vaidant and Summy on one side, Harshu and Tushar on the other. The stakes: one Instagram story song. The intensity: inexplicable. The argument apparently reached levels that had no business being reached over a song selection. High up in the Himalayas, in a tent, the Stellars fought about an Instagram story.<br><br>
+        <em>Paaji was not there. He would have resolved it in 30 seconds.</em></div>
+        <div class="beef-verdict">Verdict — Unknown which song was selected. The story was presumably posted. No lives were lost. Paaji missed it.</div>
+      </div>
+
+      <div class="beef-card">
+        <div class="beef-header">
+          <div class="beef-vs">ISHMEET vs SUMMY'S CHULLAH</div>
+          <div class="beef-date">2024 · The Sleepover</div>
+          <div class="beef-status resolved">Chullah Lost</div>
+        </div>
+        <div class="beef-title">The Chullah Destruction & Summy's Two-Phase Fury</div>
+        <div class="beef-desc">Ishmeet picked up Summy's mud chullah from the sides. Gravity and physics intervened. The chullah shattered. Summy's response came in two documented phases — the polite dismissal (Phase 1) and the full escalation through Tushar (Phase 2). The rest of the group arrived mid-crisis and eventually consoled him. The chullah was not consoled. It was gone.</div>
+        <div class="beef-verdict">Verdict — Ishmeet: guilty. Chullah: destroyed. Summy's mood: eventually recovered. Friendship: intact. Evidence: photographed and preserved on this website forever.</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="footer-sin">罪</span><span class="footer-arrow">→</span><span class="footer-star">✦</span><span class="footer-name">STELLARS</span></div>
+    <div class="footer-tagline">Founded on a school ground. Built on chaos. Forever.</div>
+    <div class="footer-date">19 · 09 · 2023</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="crew.html">Crew</a><a href="lore.html">Lore</a>
+      <a href="timeline.html">Timeline</a><a href="vault.html">Vault</a>
+      <a href="hof.html">Hall of Fame</a><a href="extras.html">More</a>
+    </div>
+    <div class="footer-bottom">For future kids, spouses, and anyone who needs proof we were young and unhinged.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function scrollToSec(id, btn) {
+  document.querySelectorAll('.hof-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
+}
+
+const secs = ['quotes','moments','jokes','awards','beef'];
+const btns = document.querySelectorAll('.hof-nav-btn');
+window.addEventListener('scroll', () => {
+  let current = 0;
+  secs.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = i;
+  });
+  btns.forEach(b => b.classList.remove('active'));
+  if (btns[current]) btns[current].classList.add('active');
+});
+
+// scroll reveal
+const cards = document.querySelectorAll('.quote-card,.moment-card,.joke-card,.award-card,.beef-card');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.2s, transform 0.2s';
+  obs.observe(card);
+});
+</script>
+</body>
+</html>
